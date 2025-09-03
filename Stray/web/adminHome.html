@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Pawsitive Homes</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* --- Root Variables for easy theme customization --- */
+        :root {
+            --primary-accent-color: #00a896; /* A hopeful, calming teal */
+            --logout-button-color: #e63946; /* A distinct red for logout */
+            --card-background: rgba(255, 255, 255, 0.15);
+            --border-color: rgba(255, 255, 255, 0.25);
+            --text-color: #ffffff;
+            --hover-background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* --- General Body Styling --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-color);
+            
+            background-image: url('https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=2080&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* --- Glassmorphism Navbar Styling --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-sizing: border-box;
+            
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            font-size: 28px;
+            color: var(--primary-accent-color);
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent-color);
+        }
+
+        /* --- UPDATED Logout Button Styling --- */
+        .logout-btn {
+            padding: 8px 20px;
+            font-family: 'Poppins', sans-serif; /* Ensures the font matches */
+            font-weight: 500;
+            background-color: transparent; /* Glassmorphism style */
+            color: var(--text-color);
+            border: 1px solid var(--logout-button-color); /* Outline in accent red */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--logout-button-color); /* Fill color on hover */
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 100px;
+            box-sizing: border-box;
+        }
+
+        .glass-container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px 50px;
+            
+            background: var(--card-background);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h1 { margin: 0; font-size: 36px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .dashboard-header p { margin: 5px 0 0; font-size: 16px; font-weight: 300; opacity: 0.9; }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+
+        .grid-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 1px solid transparent;
+            transition: background-color 0.3s, transform 0.3s, border-color 0.3s;
+        }
+
+        .grid-item:hover { background-color: var(--hover-background-color); transform: translateY(-5px); border-color: var(--border-color); }
+        .grid-item i { font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-accent-color); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+        .grid-item h3 { margin: 0; font-size: 18px; font-weight: 500; }
+        
+        /* --- Glassmorphism Footer Styling --- */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-sizing: border-box;
+
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-text p { margin: 0; font-size: 14px; font-weight: 300; opacity: 0.9; }
+
+        .social-icons a { color: var(--text-color); font-size: 24px; text-decoration: none; margin-left: 20px; transition: color 0.3s, transform 0.3s; }
+        .social-icons a:hover { color: var(--primary-accent-color); transform: scale(1.2); }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .dashboard-header h1 { font-size: 28px; }
+            .glass-container { width: 85%; padding: 30px; margin-top: 20px; }
+            
+            .footer { flex-direction: column; padding: 10px; }
+            .footer-text { text-align: center; margin-bottom: 10px; }
+            .social-icons { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <i class='bx bxs-cat'></i>
+            <span>Pawsitive Homes</span>
+        </a>
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">Profile</a>
+            <a href="adminAdoptionRequests.html">Adoption Requests</a>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='adminLogoutServlet'">Logout</button>
+
+    </nav>
+    
+    <main>
+        <div class="glass-container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage and track all welfare activities.</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <a href="AdminReportedAnimals.html" class="grid-item"><i class='bx bxs-error-alt'></i><h3>Reported Animals</h3></a>
+                <a href="#treated" class="grid-item"><i class='bx bxs-first-aid'></i><h3>Treated Animals</h3></a>
+                <a href="#volunteers" class="grid-item"><i class='bx bxs-group'></i><h3>Volunteer Options</h3></a>
+                <a href="NGOadoptableanimals.html" class="grid-item"><i class='bx bxs-heart'></i><h3>Ready for Adoption</h3></a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Contact us: contact@pawsitivehomes.org</p>
+            <p>© 2025 Pawsitive Homes. All Rights Reserved.</p>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class='bx bxl-facebook-square'></i></a>
+            <a href="#"><i class='bx bxl-twitter'></i></a>
+            <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Stray Animal Welfare</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-accent-color: #00a896;
+            --card-background: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --input-placeholder-color: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://images.unsplash.com/photo-1548681528-6a5c45b66b42?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 50px;
+            text-align: center;
+            background: var(--card-background);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .logo { width: 70px; height: 70px; margin: 0 auto 15px; color: var(--text-color); }
+
+        .login-box h2 {
+            margin: 0 0 10px;
+            font-weight: 600;
+            font-size: 28px;
+            color: var(--text-color);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .login-box .subtitle {
+            color: var(--text-color);
+            margin-bottom: 35px;
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .input-group { margin-bottom: 25px; text-align: left; }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        .input-group input::placeholder { color: var(--input-placeholder-color); font-weight: 300; }
+        .input-group input:focus { outline: none; border-color: var(--primary-accent-color); box-shadow: 0 0 0 3px rgba(0,168,150,0.3); }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-accent-color);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover { background-color: #008a7b; transform: translateY(-3px); }
+
+        .extra-links { display: flex; justify-content: space-between; margin-top: 20px; font-size: 14px; }
+        .extra-links a { color: var(--text-color); text-decoration: none; font-weight: 400; opacity: 0.8; }
+        .extra-links a:hover { color: var(--primary-accent-color); opacity: 1; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <svg class="logo" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 12.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-3-2c-.83 0-1.5-.67-1.5-1.5S11.67 9.5 12.5 9.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-5 0c-.83 0-1.5-.67-1.5-1.5S6.67 9.5 7.5 9.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3.5 4c-1.38 0-2.5-1.12-2.5-2.5 0-.58.2-1.11.53-1.5H8.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h7c.28 0 .5.22.5.5s-.22.5-.5.5h-1.03c.33.39.53.92.53 1.5 0 1.38-1.12 2.5-2.5 2.5z"/>
+        </svg>
+
+        <div class="login-box">
+            <h2>Admin Login</h2>
+            <p class="subtitle">Stray Animal Welfare Panel</p>
+
+            <!-- Connected to servlet -->
+            <form action="adminLoginServlet" method="post">
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit">Log In</button>
+            </form>
+
+            <div class="extra-links">
+                <a href="adminForgot.html">Forgot Password?</a>
+                <a href="adminSignup.html">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reported Animals | Pawsitive Homes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <style>
+    :root {
+        --primary-accent-color: #ff7e5f; /* Changed to match the second CSS */
+        --card-background: rgba(255, 255, 255, 0.2); /* Changed to match the second CSS */
+        --border-color: rgba(255, 255, 255, 0.3); /* Changed to match the second CSS */
+        --text-color: #ffffff;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-color);
+        /* Updated background to match the second CSS with linear gradient overlay */
+        background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                          url("https://images.unsplash.com/photo-1574158622682-e40e69881006?w=1500");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding-top: 100px; /* Kept for header spacing */
+        padding-bottom: 30px;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 10px; /* Adjusted to match the top margin of the second CSS navbar */
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 40px); /* Adjusted width to account for margin-left/right */
+        max-width: 1200px; /* Added max-width for better control */
+        padding: 15px 40px; /* Adjusted padding to match second CSS */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.2); /* Changed to match the second CSS */
+        backdrop-filter: blur(12px); /* Changed to match the second CSS */
+        -webkit-backdrop-filter: blur(12px); /* Added webkit prefix */
+        border: 1px solid var(--border-color); /* Changed to match the second CSS */
+        border-radius: 20px; /* Changed to match the second CSS */
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Added shadow for consistency */
+    }
+
+    .navbar-brand {
+        font-family: 'Montserrat', sans-serif; /* Changed font to match the second CSS */
+        font-size: 1.8em; /* Changed font size to match the second CSS */
+        font-weight: 700;
+        color: var(--primary-accent-color); /* Changed color to accent color */
+        text-decoration: none;
+        display: flex; /* Ensure icon and text are aligned if an icon is present */
+        align-items: center;
+        gap: 10px;
+    }
+    .navbar-brand i {
+        font-size: 1.2em; /* Adjusted icon size to better fit the brand text */
+    }
+
+    .back-link {
+        color: var(--text-color);
+        font-weight: 600; /* Increased font weight for consistency */
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.3s ease; /* Smooth transition */
+    }
+    .back-link:hover {
+        color: var(--primary-accent-color);
+    }
+    .back-link i {
+        font-size: 22px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-top: 60px; /* Adjusted margin-top to account for the navbar's new position */
+        margin-bottom: 40px;
+        padding: 0 20px; /* Added horizontal padding for smaller screens */
+    }
+    .page-header h1 {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif; /* Changed font to match the second CSS */
+        font-size: 3.5em; /* Adjusted font size to match hero H1 */
+        font-weight: 700;
+        color: var(--text-color); /* Ensured white color */
+        text-shadow: none; /* Removed text-shadow for consistency */
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 25px;
+        padding: 0 40px; /* Increased padding to match the second CSS */
+        max-width: 1200px; /* Changed max-width to match the second CSS */
+        margin: 0 auto;
+    }
+    .card {
+        background: var(--card-background);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px); /* Added webkit prefix */
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Changed shadow to match the second CSS */
+        overflow: hidden;
+        transition: all 0.3s ease; /* Changed transition to 'all' */
+        text-align: center; /* Centered text within cards for consistency */
+    }
+    .card:hover {
+        transform: translateY(-8px) scale(1.03); /* Added scale on hover */
+        box-shadow: 0 12px 35px rgba(0,0,0,0.2); /* Adjusted shadow on hover */
+    }
+    .card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .card-content {
+        padding: 20px;
+    }
+    .card h3 {
+        margin: 0 0 10px;
+        color: var(--primary-accent-color);
+        font-size: 22px;
+        font-weight: 600;
+    }
+    .card p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: var(--text-color);
+        opacity: 0.9;
+    }
+    .status {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 12px;
+        border: 1px solid var(--border-color); /* Changed border color for consistency */
+    }
+    .status.unchecked {
+        background: rgba(255,193,7,0.2);
+        color: #ffd966;
+    }
+    .status.checked {
+        background: rgba(40,167,69,0.2);
+        color: #a6d8a8;
+    }
+
+    @media (max-width: 768px) {
+        .navbar {
+            top: 10px;
+            margin: 0 20px;
+            width: calc(100% - 40px);
+            padding: 15px 20px;
+        }
+        .page-header h1 {
+            font-size: 2.5em;
+        }
+        .container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 0 20px; /* Adjusted padding for smaller screens */
+        }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="home.html" class="back-link"><i class='bx bx-arrow-back'></i><span>Back to Dashboard</span></a>
+    <a href="#" class="navbar-brand"><span>Pawsitive Homes</span></a>
+  </nav>
+
+  <div class="page-header"><h1>My Reported Animals</h1></div>
+
+  <div class="container" id="animalContainer">
+    <p>Loading your reported animals...</p>
+  </div>
+
+  <script>
+    fetch("StatusServlet")
+      .then(response => { if(!response.ok) throw new Error('Network response not ok'); return response.text(); })
+      .then(data => {
+        const container = document.getElementById("animalContainer");
+        container.innerHTML = data.trim() ? data : "<p>No animals reported by you yet.</p>";
+      })
+      .catch(error => {
+        document.getElementById("animalContainer").innerHTML = "<p style='color:#ff8a80;'>Error loading data. Please try again later.</p>";
+        console.error("Error fetching data:", error);
+      });
+  </script>
+</body>
+</html>

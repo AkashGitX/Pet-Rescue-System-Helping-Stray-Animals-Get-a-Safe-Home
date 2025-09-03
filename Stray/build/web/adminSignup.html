@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Registration | Pawsitive Homes</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-accent-color: #00a896;
+            --card-background: rgba(255, 255, 255, 0.15);
+            --border-color: rgba(255, 255, 255, 0.25);
+            --text-color: #ffffff;
+            --input-placeholder-color: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+            background-image: url('https://images.unsplash.com/photo-1548681528-6a5c45b66b42?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            text-align: center;
+            background: var(--card-background);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-box h2 {
+            margin: 0 0 10px;
+            font-weight: 600;
+            font-size: 28px;
+            color: var(--text-color);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .signup-box .subtitle {
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .static-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control::placeholder {
+            color: var(--input-placeholder-color);
+            font-weight: 300;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.3);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-accent-color);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .signup-btn:hover { background-color: #008a7b; transform: translateY(-3px); }
+
+        .login-link { font-size: 14px; color: var(--text-color); opacity: 0.9; }
+        .login-link a { color: var(--primary-accent-color); font-weight: 600; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <div class="signup-box">
+            <h2>NGO Registration</h2>
+            <p class="subtitle">Join our network to save more lives</p>
+
+            <!-- FORM connected to servlet -->
+            <form action="adminSignupServlet" method="post">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="ngo_name" placeholder="NGO Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" class="form-control" name="ngo_contacts" placeholder="NGO Contact No." required>
+                </div>
+                <div class="input-group">
+                    <textarea class="form-control" name="ngo_address" placeholder="NGO Address" required></textarea>
+                </div>
+                <div class="input-group">
+                    <input type="email" class="form-control" name="ngo_email" placeholder="NGO Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" name="username" placeholder="Create a Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="form-control" name="password" placeholder="Create a Password" required>
+                </div>
+                <div class="input-group">
+                    <label class="static-label">Security Question: What is your favorite book?</label>
+                    <input type="text" class="form-control" name="security_answer" placeholder="Your Answer" required>
+                </div>
+                <button type="submit" class="signup-btn">Register NGO</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="adminLogin.html">Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

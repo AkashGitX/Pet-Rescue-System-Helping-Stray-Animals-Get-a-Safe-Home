@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Pawsitive Homes - Adopt a Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+    <style>
+        /* General body with background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff; /* text set to white */
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            /* Dark overlay + background image (same as login page) */
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                              url("https://images.unsplash.com/photo-1574158622682-e40e69881006?w=1500");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        main { flex: 1; }
+
+        /* Glassmorphism Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 20px;
+            margin: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+        .navbar .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #ff7e5f;
+            text-decoration: none;
+        }
+        .navbar .nav-links a {
+            color: #fff; /* white */
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .navbar .nav-links a:hover { color: #ff7e5f; }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 20px;
+            text-align: center;
+            color: #fff; /* white */
+            max-width: 900px;
+            margin: auto;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #fff; /* white */
+            text-shadow: none;
+        }
+        .hero p {
+            font-size: 1.3em;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #fff; /* white */
+            text-shadow: none;
+        }
+        .hero .cta-button {
+            background-color: #ff7e5f;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.5);
+        }
+        .hero .cta-button:hover {
+            background-color: #ff6a48;
+            transform: translateY(-3px);
+        }
+
+        /* Content Section with glass cards */
+        .content-section {
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .content-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            color: #fff; /* white */
+            margin-bottom: 40px;
+            text-shadow: none;
+        }
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .help-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .help-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .help-card h3 {
+            color: #ff7e5f;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .help-card p { 
+            color: #fff; /* white */
+            margin: 0; 
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0,0,0,0.05);
+            color: #fff; /* white */
+            text-align: center;
+            padding: 40px 20px;
+            backdrop-filter: blur(10px);
+        }
+        .footer .social-links a {
+            color: #fff; /* white */
+            margin: 0 15px;
+            font-size: 1.5em;
+            transition: color 0.3s ease;
+        }
+        .footer .social-links a:hover { color: #ff7e5f; }
+
+        a { text-decoration: none; color: inherit; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .content-section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">Pawsitive Homes</a>
+        <div class="nav-links">
+            <a href="#about">About Us</a>
+            <a href="#volunteer">Volunteer</a>
+            <a href="status.html">Status</a>
+            <a href="#awareness">Awareness</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Find Your New Best Friend</h1>
+        <p>Thousands of adorable, adoptable pets are waiting for a loving home. Your journey to unconditional love starts here.</p>
+        <a href="#adopt" class="cta-button">Meet Them Now</a>
+    </header>
+
+    <main>
+        <section id="help" class="content-section">
+            <h2>How You Can Help</h2>
+            <div class="help-grid">
+                <a href="take_picture.html"><div class="help-card"><h3>Report a Stray</h3><p>Found an animal in need? Report it with a photo and location.</p></div></a>
+                <a href="make_donation.html"><div class="help-card"><h3>Make a Donation</h3><p>Your support helps provide shelter, food, and medical care.</p></div></a>
+                <a href="adopt_us.html"><div class="help-card"><h3>Adopt Us</h3><p>Give a loving home to a rescued animal in need.</p></div></a>
+                <a href="first_aid.html"><div class="help-card"><h3>First Aid</h3><p>Learn emergency steps to help animals in distress.</p></div></a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>Contact us: contact@pawsitivehomes.org</p>
+        <p>&copy; 2025 Pawsitive Homes. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

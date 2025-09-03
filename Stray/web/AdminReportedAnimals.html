@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reported Animals | Pawsitive Homes</title>
+  
+  <!-- Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Boxicons for Icons -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <style>
+    /* --- Root Variables for easy theme customization --- */
+    :root {
+        --primary-accent-color: #00a896; /* A hopeful, calming teal */
+        --card-background: rgba(255, 255, 255, 0.15);
+        --border-color: rgba(255, 255, 255, 0.25);
+        --text-color: #ffffff;
+        --hover-background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* --- General Body Styling --- */
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-color);
+        
+        background-image: url('https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=2080&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding-top: 100px; /* Space for fixed navbar */
+        padding-bottom: 30px; /* Space from bottom */
+    }
+    
+    /* --- Glassmorphism Navbar Styling --- */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-sizing: border-box;
+        
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--text-color);
+        text-decoration: none;
+    }
+    
+    .back-link {
+        color: var(--text-color);
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.3s;
+    }
+
+    .back-link:hover {
+        color: var(--primary-accent-color);
+    }
+
+    .back-link i {
+        font-size: 22px;
+    }
+    
+    /* --- Main Content Area --- */
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Cards container */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 0 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    /* Updated Card Styling for Glassmorphism */
+    .card {
+      background: var(--card-background);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
+    }
+    
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .card-content {
+      padding: 20px;
+    }
+    
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--primary-accent-color);
+      font-size: 22px;
+      font-weight: 600;
+    }
+    
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: var(--text-color);
+      opacity: 0.9;
+    }
+    
+    /* Updated Status Badge Styling */
+    .status {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .status.pending { background: rgba(255, 193, 7, 0.2); color: #ffd966; }
+    .status.treated { background: rgba(40, 167, 69, 0.2); color: #a6d8a8; }
+
+    /* --- Responsive Design --- */
+    @media (max-width: 768px) {
+        .page-header h1 { font-size: 28px; }
+        .container { grid-template-columns: 1fr; gap: 20px; padding: 0 4%;}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Glassmorphism Navbar -->
+  <nav class="navbar">
+    <a href="adminHome.html" class="back-link">
+      <i class='bx bx-arrow-back'></i>
+      <span>Back to Dashboard</span>
+    </a>
+    <a href="#" class="navbar-brand">
+        <i class='bx bxs-cat'></i>
+        <span>Pawsitive Homes</span>
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+      <h1>Reported Animals</h1>
+  </div>
+
+  <!-- Cards container -->
+  <div class="container" id="animalContainer">
+    <!-- Initial Loading Message -->
+    <p>Loading reported animals...</p>
+  </div>
+
+  <script>
+    // Fetch data from servlet
+    fetch("AdminReportedAnimalsServlet")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.text();
+      })
+      .then(data => {
+        const container = document.getElementById("animalContainer");
+        if (data.trim()) {
+            container.innerHTML = data;
+        } else {
+            container.innerHTML = "<p>No animals have been reported yet.</p>";
+        }
+      })
+      .catch(error => {
+        document.getElementById("animalContainer").innerHTML =
+          "<p style='color:#ff8a80;'>Error loading data. Please try again later.</p>";
+        console.error("Error fetching animal data:", error);
+      });
+  </script>
+
+</body>
+</html>

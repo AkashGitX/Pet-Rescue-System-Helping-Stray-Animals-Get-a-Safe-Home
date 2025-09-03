@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Stray Animal Welfare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      perspective: 1200px;
+      cursor: none; /* Hide system cursor */
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      padding: 40px;
+      text-align: center;
+      width: 380px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    .container:hover {
+      transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+    }
+
+    h1 {
+      color: #ff6a48;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      box-shadow: 0 10px 20px rgba(255, 126, 95, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .donate-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(255, 126, 95, 0.5);
+    }
+
+    /* Floating paw prints in background */
+    .floating-paw {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: url('https://img.icons8.com/?size=100&id=s44EpOBX608M&format=png&color=000000') no-repeat center/contain;
+      opacity: 0.4;
+      animation: float 6s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .floating-paw:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+    .floating-paw:nth-child(2) { bottom: 15%; right: 10%; animation-delay: 2s; }
+    .floating-paw:nth-child(3) { top: 20%; right: 25%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-30px) rotate(15deg); }
+    }
+
+    /* Cursor paw */
+    .cursor-paw {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://img.icons8.com/?size=100&id=s44EpOBX608M&format=png&color=000000') no-repeat center/contain;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating background paws -->
+  <div class="floating-paw"></div>
+  <div class="floating-paw"></div>
+  <div class="floating-paw"></div>
+
+  <!-- Donation container -->
+  <div class="container">
+    <h1>Make a Donation</h1>
+    <p>Your contribution helps feed, rescue, and find homes for stray animals. Every small step makes a big difference!</p>
+    <a href="#" class="donate-btn" onclick="window.open('https://payments-test.cashfree.com/forms/stray', '_blank')">Donate Now</a>
+  </div>
+
+  <!-- Cursor paw -->
+  <div class="cursor-paw"></div>
+
+  <script>
+    const paw = document.querySelector('.cursor-paw');
+    document.addEventListener('mousemove', (e) => {
+      paw.style.left = e.pageX + "px";
+      paw.style.top = e.pageY + "px";
+    });
+  </script>
+</body>
+</html>

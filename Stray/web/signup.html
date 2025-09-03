@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Pawsitive Homes</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #fffcf9;
+            /* Full-screen background image with a warm overlay */
+            background-image: linear-gradient(rgba(255, 228, 218, 0.85), rgba(255, 228, 218, 0.85)),
+                              url('https://images.unsplash.com/photo-1534351450181-ea6f7d45e388?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0; /* Add some padding for scrolling on small screens */
+            color: #555;
+        }
+
+        /* Signup Container Styling */
+        .container {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px; /* Slightly wider to accommodate more fields */
+            text-align: center;
+        }
+
+        /* Header Styling */
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #4a2c2a;
+            font-size: 2.5em;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px; /* Adjusted gap for more fields */
+        }
+
+        /* Input Field Styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ff7e5f;
+            box-shadow: 0 0 10px rgba(255, 126, 95, 0.2);
+        }
+
+        /* Security Question Label */
+        .security-question {
+            font-size: 0.9em;
+            color: #666;
+            text-align: left;
+            margin-bottom: -10px; /* Pull the input field closer */
+            font-weight: 600;
+        }
+
+        /* Submit Button Styling */
+        input[type="submit"] {
+            background-color: #ff7e5f;
+            color: white;
+            padding: 15px;
+            margin-top: 10px; /* Add some space before the button */
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ff6a48;
+            transform: translateY(-3px);
+        }
+
+        /* "Back to Login" Link Styling */
+        .back-link {
+            margin-top: 25px;
+        }
+
+        .back-link a {
+            color: #ff7e5f;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #4a2c2a;
+            text-decoration: underline;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 25px;
+            }
+            h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sign Up</h2>
+    <form method="post" action="SignupServlet">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="contact_no" placeholder="Contact Number" required>
+        <input type="text" name="address" placeholder="Address" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="username" placeholder="Choose a Username" required>
+        <input type="password" name="password" placeholder="Create a Password" required>
+        
+        <label for="security_answer" class="security-question">Security Question: What is your favorite book?</label>
+        <input type="text" id="security_answer" name="security_answer" placeholder="Answer" required>
+        
+        <input type="submit" value="Sign Up">
+    </form>
+    <div class="back-link">
+        <a href="login.html">Back to Login</a>
+    </div>
+</div>
+
+</body>
+</html>

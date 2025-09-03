@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt Us | Pawsitive Homes</title>
+    <!-- Google Fonts for Poppins and Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons (if needed, though not directly used in this specific HTML, it's good to have for consistency) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+    <style>
+        /* General body with background - Matching the provided style */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px; /* Keep some padding for content */
+            color: #fff; /* text set to white */
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            /* Dark overlay + background image */
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                              url("https://images.unsplash.com/photo-1574158622682-e40e69881006?w=1500"); /* Example image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Adjust padding for main content if desired, or let body padding handle it */
+        body > h1,
+        body > #loading,
+        body > #animal-data-container {
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box; /* Include padding in element's total width */
+            max-width: 1200px; /* Limit width for better readability */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em; /* Slightly smaller than hero h1, but still prominent */
+            font-weight: 700;
+            color: #fff; /* White */
+            text-align: center;
+            margin: 40px auto 30px auto; /* Adjust margin for top and bottom */
+            text-shadow: none; /* Remove default text shadow */
+        }
+
+        #loading {
+            text-align: center;
+            font-size: 1.2em; /* Larger, more readable */
+            margin-top: 30px;
+            color: #ccc; /* Lighter white for loading text */
+        }
+        #animal-data-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Slightly larger cards */
+            gap: 30px; /* More space between cards */
+            padding-bottom: 50px; /* Add some space at the bottom */
+        }
+        .animal-card {
+            background: rgba(255, 255, 255, 0.1); /* Glassmorphism background */
+            border-radius: 15px; /* More rounded corners */
+            padding: 20px; /* Increased padding */
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.15); /* Stronger shadow */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+            backdrop-filter: blur(10px); /* Glassmorphism blur */
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease; /* Smooth transition for hover effects */
+        }
+        .animal-card:hover {
+            transform: translateY(-5px) scale(1.02); /* Lift and slightly enlarge on hover */
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25); /* Enhanced shadow on hover */
+        }
+        .animal-card img {
+            width: 100%;
+            height: 220px; /* Slightly taller images */
+            object-fit: cover;
+            border-radius: 10px; /* Rounded image corners */
+            margin-bottom: 15px; /* Space below image */
+        }
+        .animal-card-info {
+            text-align: left;
+            width: 100%;
+            color: #fff; /* White text for info */
+        }
+        .animal-card-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6em; /* Larger name */
+            font-weight: 700;
+            margin: 10px 0 5px 0; /* Adjust margin */
+            color: #ff7e5f; /* Orange accent for name */
+        }
+        .animal-card-info p {
+            font-size: 1em;
+            margin: 5px 0;
+            color: #eee; /* Lighter white for details */
+        }
+        .adopt-button-container {
+            margin-top: 25px; /* More space above button */
+            width: 100%;
+            text-align: center;
+        }
+        .adopt-button {
+            background-color: #ff7e5f; /* Orange accent color */
+            border: none;
+            padding: 12px 25px; /* Larger padding */
+            color: white;
+            font-size: 1.1em; /* Larger font size */
+            border-radius: 50px; /* Pill-shaped button */
+            cursor: pointer;
+            font-weight: 600; /* Bolder text */
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.5); /* Orange shadow */
+        }
+        .adopt-button:hover {
+            background-color: #ff6a48; /* Darker orange on hover */
+            transform: translateY(-3px); /* Lift effect on hover */
+            box-shadow: 0 8px 20px rgba(255, 126, 95, 0.7); /* Stronger shadow on hover */
+        }
+        .adopt-button:active {
+            transform: translateY(0); /* Press effect */
+            box-shadow: 0 2px 8px rgba(255, 126, 95, 0.5);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; margin-top: 30px; }
+            #animal-data-container { gap: 20px; }
+            .animal-card { padding: 15px; }
+            .animal-card img { height: 180px; }
+            .animal-card-info h3 { font-size: 1.4em; }
+            .adopt-button { padding: 10px 20px; font-size: 1em; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; margin-top: 20px; }
+            body { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Adoptable Animals</h1>
+    <div id="loading">Loading adoptable animals...</div>
+    <div id="animal-data-container"></div>
+
+    <script>
+    const loading = document.getElementById('loading');
+    const container = document.getElementById('animal-data-container');
+
+    fetch('Scraper')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+            }
+            return response.text();
+        })
+        .then(html => {
+            container.innerHTML = html;
+            loading.style.display = 'none';
+
+            // Attach adopt button listeners
+            document.querySelectorAll('.adopt-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const animalId = button.getAttribute('data-animal-id');
+
+                    fetch('AdoptServlet', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'animalId=' + animalId
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            // Redirect to success page
+                            window.location.href = 'adoption_success.html';
+                        } else {
+                            // Redirect to failure page or show error
+                            window.location.href = 'adoption_failure.html';
+                        }
+                    })
+                    .catch(err => {
+                        console.error('AdoptServlet error:', err);
+                        // Redirect to failure page in case of network/server error
+                        window.location.href = 'adoption_failure.html';
+                    });
+                });
+            });
+        })
+        .catch(error => {
+            console.error('Error loading data:', error);
+            loading.innerHTML = '<p style="color: #ff7e5f;">Error loading animals. Please try again later.</p>';
+        });
+</script>
+
+</body>
+</html>

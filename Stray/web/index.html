@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Pawsitive Homes</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* --- Root Variables for easy theme customization --- */
+        :root {
+            --admin-color: #00a896; /* Teal */
+            --user-color: #ff8c42;   /* Orange */
+            --card-background: rgba(255, 255, 255, 0.15);
+            --border-color: rgba(255, 255, 255, 0.25);
+            --text-color: #ffffff;
+        }
+
+        /* --- General Body Styling --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            
+            background-image: url('pexels-fox-58267-1265610.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* The main glassmorphism panel */
+        .selection-container {
+            width: 90%;
+            max-width: 600px;
+            padding: 50px;
+            
+            background: var(--card-background);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            
+            text-align: center;
+        }
+
+        /* --- UPDATED Header Styling --- */
+        .brand-header {
+            font-weight: 700;
+            font-size: 40px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .pawsitive-text {
+            color: var(--user-color);
+        }
+
+        .homes-text {
+            color: var(--admin-color);
+        }
+
+        .selection-container .subtitle {
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* --- Flex container for the buttons --- */
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* --- Shared styling for both choice buttons --- */
+        .choice-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 180px;
+            text-decoration: none;
+            color: var(--text-color);
+            border-radius: 15px;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-8px);
+        }
+
+        .choice-btn i {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .choice-btn span {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* --- Specific styles for each button --- */
+        .user-btn {
+            background-color: var(--user-color);
+        }
+        .user-btn:hover {
+            background-color: #ff7b2b; /* Slightly brighter orange on hover */
+        }
+
+        .admin-btn {
+            background-color: var(--admin-color);
+        }
+        .admin-btn:hover {
+            background-color: #008a7b; /* Slightly darker teal on hover */
+        }
+        
+        /* --- Responsive Design for smaller screens --- */
+        @media (max-width: 768px) {
+            .selection-container {
+                max-width: 300px;
+                padding: 40px 30px;
+            }
+
+            .brand-header {
+                font-size: 32px;
+            }
+
+            .selection-container .subtitle {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+
+            .choices {
+                flex-direction: column; /* Stack buttons vertically */
+                align-items: center;
+                gap: 25px;
+            }
+
+            .choice-btn {
+                width: 220px; /* Make buttons wider on mobile */
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <h1 class="brand-header">
+            <span class="pawsitive-text">PAWSITIVE</span> <span class="homes-text">HOMES</span>
+        </h1>
+        <p class="subtitle">Please select your login</p>
+        <div class="choices">
+            <!-- User Button -->
+            <a href="login.html" class="choice-btn user-btn">
+                <i class='bx bxs-user'></i>
+                <span>User</span>
+            </a>
+            
+            <!-- Admin Button -->
+            <a href="adminLogin.html" class="choice-btn admin-btn">
+                <i class='bx bxs-shield-alt-2'></i>
+                <span>Admin</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>```

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Adoption Requests - Admin | Pawsitive Homes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Boxicons for Icons -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <style>
+    :root {
+      --primary-accent-color: #00a896;
+      --logout-button-color: #e63946;
+      --card-background: rgba(255, 255, 255, 0.15);
+      --border-color: rgba(255, 255, 255, 0.25);
+      --text-color: #ffffff;
+      --hover-background-color: rgba(255, 255, 255, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-color);
+      background-image: url('https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=2080&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-sizing: border-box;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-color);
+      text-decoration: none;
+    }
+    .navbar-brand i { font-size: 28px; color: var(--primary-accent-color); }
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--primary-accent-color); }
+    .logout-btn {
+      padding: 8px 20px;
+      font-weight: 500;
+      background-color: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--logout-button-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    .logout-btn:hover { background-color: var(--logout-button-color); transform: translateY(-2px); }
+
+    /* Main content */
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      min-height: 100vh;
+      padding: 120px 5% 100px;
+      box-sizing: border-box;
+    }
+
+    .glass-container {
+      width: 100%;
+      max-width: 1100px;
+      padding: 30px;
+      background: var(--card-background);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .dashboard-header h1 { margin: 0; font-size: 32px; font-weight: 600; }
+    .dashboard-header p { margin: 5px 0 0; font-size: 16px; font-weight: 300; opacity: 0.9; }
+
+    /* Grid of cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    .card:hover { background-color: var(--hover-background-color); transform: translateY(-5px); }
+    .card h3 { margin: 0 0 10px; color: var(--primary-accent-color); font-size: 20px; }
+    .meta { font-size: 14px; margin: 5px 0; }
+    .badge {
+      display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600;
+    }
+    .status-Pending { background:#fff3cd; color:#2d2d2d; }
+    .status-Accepted { background:var(--success); color:white; }
+    .status-Rejected { background:var(--danger); color:white; }
+
+    .actions { margin-top:15px; display:flex; gap:10px; }
+    .btn {
+      flex:1; padding:10px; border-radius:8px; border:none; cursor:pointer; font-weight:600; transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-accept { background:var(--success); color:white; }
+    .btn-reject { background:var(--danger); color:white; }
+    .btn[disabled] { opacity:.6; cursor:not-allowed; }
+
+    .center { text-align:center; color: var(--text-color); padding:30px 0; }
+
+    /* Footer */
+    .footer {
+      position: fixed;
+      bottom: 0; left: 0; width: 100%;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+    }
+    .footer-text p { margin: 0; font-size: 14px; font-weight: 300; }
+    .social-icons a { color: var(--text-color); font-size: 22px; margin-left: 15px; text-decoration: none; transition: color 0.3s, transform 0.3s; }
+    .social-icons a:hover { color: var(--primary-accent-color); transform: scale(1.2); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .glass-container { width: 90%; padding: 20px; margin-top: 20px; }
+      .footer { flex-direction: column; padding: 10px; }
+      .footer-text { text-align: center; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">
+      <i class='bx bxs-cat'></i>
+      <span>Pawsitive Homes</span>
+    </a>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Profile</a>
+      <a href="adminAdoptionRequests.html">Adoption Requests</a>
+    </div>
+    <button class="logout-btn" onclick="window.location.href='adminLogoutServlet'">Logout</button>
+  </nav>
+
+  <!-- Main content -->
+  <main>
+    <div class="glass-container">
+      <div class="dashboard-header">
+        <h1>Adoption Requests</h1>
+        <p>Review and manage all adoption applications.</p>
+        <button id="refreshBtn" style="margin-top:15px;padding:8px 16px;border:none;border-radius:8px;background:var(--primary-accent-color);color:#fff;cursor:pointer;">Refresh</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="center" style="display:none;">No adoption requests found.</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-text">
+      <p>Contact us: contact@pawsitivehomes.org</p>
+      <p>© 2025 Pawsitive Homes. All Rights Reserved.</p>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class='bx bxl-facebook-square'></i></a>
+      <a href="#"><i class='bx bxl-twitter'></i></a>
+      <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+    </div>
+  </footer>
+
+  <!-- Your existing JavaScript -->
+  <script>
+    const grid = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    async function fetchRequests() {
+      try {
+        const res = await fetch('AdoptionRequestServlet');
+        if (!res.ok) throw new Error('Network response not ok');
+        const data = await res.json();
+        renderCards(data);
+      } catch (err) {
+        console.error('Fetch error', err);
+        grid.innerHTML = '<div class="center">Error loading requests.</div>';
+      }
+    }
+
+    function renderCards(items) {
+      grid.innerHTML = '';
+      if (!items || items.length === 0) {
+        emptyEl.style.display = 'block';
+        return;
+      }
+      emptyEl.style.display = 'none';
+
+      items.forEach(req => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const statusClass = 'status-' + (req.status || 'Pending');
+
+        card.innerHTML = `
+          <h3>${escapeHtml(req.animal_name || '—')}</h3>
+          <div class="meta"><strong>User:</strong> ${escapeHtml(req.user_name || req.username || '—')}</div>
+          <div class="meta"><strong>Email:</strong> ${escapeHtml(req.email || '—')}</div>
+          <div class="meta"><strong>Contact:</strong> ${escapeHtml(req.contact_no || '—')}</div>
+          <div class="meta"><strong>Breed:</strong> ${escapeHtml(req.breed || '—')}</div>
+          <div class="meta"><strong>Facility:</strong> ${escapeHtml(req.facility || '—')}</div>
+          <div style="margin-top:8px;"><span class="badge ${statusClass}">${escapeHtml(req.status || 'Pending')}</span></div>
+          <div class="meta">Requested on: ${escapeHtml(req.request_date || '')}</div>
+          <div class="actions">
+            <button class="btn btn-accept" data-id="${req.id}" ${req.status === 'Pending' ? '' : 'disabled'}>Accept</button>
+            <button class="btn btn-reject" data-id="${req.id}" ${req.status === 'Pending' ? '' : 'disabled'}>Reject</button>
+          </div>
+        `;
+
+        const acceptBtn = card.querySelector('.btn-accept');
+        const rejectBtn = card.querySelector('.btn-reject');
+        acceptBtn && acceptBtn.addEventListener('click', () => updateStatus(req.id, 'Accepted', acceptBtn, rejectBtn));
+        rejectBtn && rejectBtn.addEventListener('click', () => {
+          if (confirm('Are you sure you want to reject this request?')) {
+            updateStatus(req.id, 'Rejected', acceptBtn, rejectBtn);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    async function updateStatus(id, status, acceptBtn, rejectBtn) {
+      acceptBtn.disabled = true;
+      rejectBtn.disabled = true;
+      try {
+        const body = 'id=' + encodeURIComponent(id) + '&status=' + encodeURIComponent(status);
+        const res = await fetch('AdoptionRequestServlet', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          alert('Request ' + status);
+          await fetchRequests();
+        } else {
+          alert(data.message || 'Failed to update');
+          acceptBtn.disabled = false;
+          rejectBtn.disabled = false;
+        }
+      } catch (err) {
+        console.error('Update error', err);
+        alert('Error updating status');
+        acceptBtn.disabled = false;
+        rejectBtn.disabled = false;
+      }
+    }
+
+    function escapeHtml(s) {
+      if (!s) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    refreshBtn.addEventListener('click', fetchRequests);
+    fetchRequests();
+  </script>
+</body>
+</html>

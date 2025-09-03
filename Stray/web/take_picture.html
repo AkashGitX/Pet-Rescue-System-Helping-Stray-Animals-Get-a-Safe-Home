@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report a Stray - Pawsitive Homes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url("javid-bunyadzade-AVglEOUTpuM-unsplash.jpg") 
+                        no-repeat center center/cover;
+            margin: 0;
+            padding: 0;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Glassmorphism card */
+        .form-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+        }
+
+        label {
+            font-weight: 600;
+            color: #f1f1f1;
+        }
+
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus, input[type="file"]:focus {
+            background: white;
+            outline: none;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        a, a:visited, a:active {
+            color: #fff;
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #ffdede;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Report a Stray</h2>
+    <form action="TakePictureServlet" method="post" enctype="multipart/form-data">
+        <label for="location">Location:</label>
+        <input type="text" name="location" id="location" required>
+
+        <label for="image">Upload Image:</label>
+        <input type="file" name="image" id="image" accept="image/*" required>
+
+        <button type="submit">Submit Report</button>
+    </form>
+    <a href="home.html">Back to Home</a>
+</div>
+
+</body>
+</html>

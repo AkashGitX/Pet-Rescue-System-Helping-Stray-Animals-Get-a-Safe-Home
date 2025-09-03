@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Add Adoptable Animal | Pawsitive Homes</title>
+  
+  <!-- Google Fonts (Poppins, Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Boxicons for Icons (if needed for navbar or other elements) -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <style>
+    /* --- Root Variables for easy theme customization --- */
+    :root {
+        --primary-accent-color: #00a896; /* A hopeful, calming teal */
+        --form-button-color: #00a896; /* Teal for form submit button */
+        --card-background: rgba(255, 255, 255, 0.15);
+        --border-color: rgba(255, 255, 255, 0.25);
+        --text-color: #ffffff;
+        --input-background: rgba(255, 255, 255, 0.1);
+        --input-border: rgba(255, 255, 255, 0.3);
+    }
+
+    /* --- General Body Styling --- */
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-color);
+        
+        background-image: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Consistent background */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex; /* Use flexbox for centering content */
+        justify-content: center;
+        align-items: center;
+        padding: 20px; /* Add some padding around the content */
+        box-sizing: border-box;
+    }
+    
+    /* --- Glassmorphism Container for Form --- */
+    .glass-container {
+        width: 100%;
+        max-width: 500px; /* Max width for the form container */
+        padding: 40px;
+        
+        background: var(--card-background);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        text-align: center; /* Center the form elements */
+    }
+
+    h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.5em;
+        font-weight: 700;
+        color: var(--primary-accent-color); /* Use accent color for title */
+        margin-bottom: 30px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Center form elements horizontally */
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 8px;
+        align-self: flex-start; /* Align labels to the left */
+        margin-left: calc(50% - 150px); /* Adjust based on input width */
+        width: 300px;
+        text-align: left;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"] {
+        width: 300px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        background: var(--input-background);
+        border: 1px solid var(--input-border);
+        border-radius: 10px;
+        color: var(--text-color);
+        font-family: 'Poppins', sans-serif;
+        font-size: 1em;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        box-sizing: border-box; /* Include padding in width */
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="file"]:focus {
+        border-color: var(--primary-accent-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.3); /* Teal focus glow */
+    }
+
+    /* Style for file input placeholder text */
+    input[type="file"]::file-selector-button {
+      background: var(--primary-accent-color);
+      color: var(--text-color);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 15px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background-color: #00877a; /* Darker teal on hover */
+      transform: translateY(-1px);
+    }
+
+    input[type="submit"] {
+        background-color: transparent;
+        border: 1px solid var(--form-button-color);
+        color: var(--form-button-color);
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        margin-top: 20px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: var(--form-button-color);
+        color: var(--text-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 168, 150, 0.4);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .glass-container {
+            padding: 30px 20px;
+        }
+        h2 {
+            font-size: 2em;
+        }
+        label, 
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%; /* Full width on smaller screens */
+            margin-left: 0;
+            text-align: center; /* Center text input */
+        }
+        input[type="file"] {
+            text-align: left; /* Keep file selector button aligned left */
+        }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="glass-container">
+    <h2>Admin: Add New Adoptable Animal</h2>
+    
+    <form action="AdminAddAnimalServlet" method="post" enctype="multipart/form-data">
+      <!-- Animal Name -->
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required><br>
+
+      <!-- Breed -->
+      <label for="breed">Breed:</label>
+      <input type="text" id="breed" name="breed" required><br>
+
+      <!-- Age -->
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" min="0" required><br>
+
+      <!-- Image Upload -->
+      <label for="image">Upload Image:</label>
+      <input type="file" id="image" name="image" accept="image/*" required><br>
+
+      <!-- Submit Button -->
+      <input type="submit" value="Add Animal">
+    </form>
+  </div>
+</body>
+</html>
